@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Mahaperiyava Manimandapam - Swarna Ratham Tile Donation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/samarkan" rel="stylesheet">
+<style>
+  :root {
+    --bg-cream: #FDF1DC;
+    --bg-warm: #F5E6CC;
+    --gold: #DAA520;
+    --gold-light: #FFD700;
+    --gold-dark: #B8860B;
+    --gold-tile: linear-gradient(135deg, #FFD700 0%, #DAA520 40%, #F5C842 60%, #B8860B 100%);
+    --saffron: #FF6600;
+    --deep-red: #8B0000;
+    --royal-blue: #1a0a7a;
+    --green: #228B22;
+    --tile-size: 36px;
+    --tile-gap: 1px;
+    --tile-border: #8B4513;
+    --tile-available: #FFFFFF;
+    --tile-font: 9px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-cream);
+    font-family: 'Noto Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Decorative background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(circle at 10% 20%, rgba(255,102,0,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(218,165,32,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(139,0,0,0.03) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 10px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Samarkan', cursive;
+    font-size: 32px;
+    color: var(--deep-red);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    margin-bottom: 4px;
+    letter-spacing: 2px;
+    text-transform: lowercase;
+  }
+
+  .header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    color: var(--gold-dark);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #B8860B, #FFD700, #DAA520);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header .subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--saffron);
+    margin-top: 2px;
+    letter-spacing: 1px;
+  }
+
+  .header .address {
+    font-size: 11px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* Bunting / Flags */
+  .bunting {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 10px 0 15px;
+    flex-wrap: wrap;
+  }
+  .bunting .flag {
+    width: 22px;
+    height: 28px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    display: inline-block;
+  }
+  .bunting .flag:nth-child(5n+1) { background: #FF6600; }
+  .bunting .flag:nth-child(5n+2) { background: #228B22; }
+  .bunting .flag:nth-child(5n+3) { background: #FFD700; }
+  .bunting .flag:nth-child(5n+4) { background: #8B0000; }
+  .bunting .flag:nth-child(5n+5) { background: #1a0a7a; }
+
+  /* Main temple area */
+  .temple-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+
+
+  /* Om symbols */
+  .om-left, .om-right {
+    position: absolute;
+    font-size: 36px;
+    color: var(--saffron);
+    opacity: 0.25;
+    font-weight: bold;
+    z-index: 0;
+  }
+  .om-left { left: 10px; }
+  .om-right { right: 10px; }
+
+  /* Temple grid */
+  .temple-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--tile-gap);
+    position: relative;
+    z-index: 2;
+  }
+
+  .tile-row {
+    display: flex;
+    justify-content: center;
+    gap: var(--tile-gap);
+  }
+
+  /* Split rows */
+  .split-row {
+    display: flex;
+    justify-content: center;
+    gap: var(--tile-gap);
+    align-items: center;
+  }
+
+  .split-left, .split-right {
+    display: flex;
+    gap: var(--tile-gap);
+  }
+
+  .split-gap {
+    width: calc(var(--tile-size) * 7 + var(--tile-gap) * 6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Individual tile */
+  .tile {
+    width: var(--tile-size);
+    height: var(--tile-size);
+    border: 1px solid #C4A265;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--tile-font);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    border-radius: 2px;
+    user-select: none;
+  }
+
+  .tile.available {
+    background: var(--tile-available);
+    color: var(--royal-blue);
+    border-color: #D4B896;
+  }
+
+  .tile.available:hover {
+    background: #FFF8E7;
+    transform: scale(1.15);
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    border-color: var(--gold);
+  }
+
+  .tile.donated {
+    background: var(--gold-tile);
+    color: #5C3A00;
+    border-color: var(--gold-dark);
+    font-weight: 700;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  .tile.donated:hover {
+    transform: scale(1.15);
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(218,165,32,0.5);
+  }
+
+  .tile.center-tile {
+    width: calc(var(--tile-size) * 2);
+    height: calc(var(--tile-size) * 2);
+    font-size: 14px;
+    font-weight: 900;
+    border-radius: 50%;
+    border: 3px solid var(--gold-dark);
+  }
+
+  /* Wheel containers */
+  .wheels-container {
+    display: flex;
+    justify-content: center;
+    gap: 120px;
+    margin-top: 8px;
+    position: relative;
+  }
+
+  .wheel {
+    position: relative;
+    width: 140px;
+    height: 140px;
+  }
+
+  .wheel .tile {
+    position: absolute;
+  }
+
+  .wheel .wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(var(--tile-size) + 4px);
+    height: calc(var(--tile-size) + 4px);
+    border-radius: 50%;
+    border-width: 2px;
+    font-size: 10px;
+  }
+
+  /* Sun/flower decoration between wheels */
+  .sun-decoration {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+  }
+
+  /* Popup overlay */
+  .popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .popup-overlay.active {
+    display: flex;
+  }
+
+  .popup {
+    background: linear-gradient(135deg, #FFF8E7, #FFFFFF);
+    border: 3px solid var(--gold);
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+    background: none;
+    border: none;
+    line-height: 1;
+  }
+
+  .popup-close:hover { color: #333; }
+
+  .popup h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--deep-red);
+    margin-bottom: 5px;
+    font-size: 20px;
+  }
+
+  .popup .tile-number {
+    font-size: 14px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  .popup .status {
+    font-size: 16px;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .popup .status.available-status {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border: 1px solid #A5D6A7;
+  }
+
+  .popup .status.donated-status {
+    background: linear-gradient(135deg, #FFF8E1, #FFE082);
+    color: #5D4037;
+    border: 1px solid var(--gold);
+  }
+
+  .popup .donor-name {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: var(--gold-dark);
+    text-align: center;
+    padding: 10px;
+  }
+
+  /* Donation form */
+  .donate-form {
+    display: none;
+  }
+
+  .donate-form.active {
+    display: block;
+  }
+
+  .donate-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 4px;
+    margin-top: 10px;
+  }
+
+  .donate-form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #DDD;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Noto Sans', sans-serif;
+    transition: border-color 0.2s;
+  }
+
+  .donate-form input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(218,165,32,0.15);
+  }
+
+  .btn-donate {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    background: linear-gradient(135deg, #FF6600, #FF8533);
+    color: white;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-donate:hover {
+    background: linear-gradient(135deg, #E55B00, #FF6600);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255,102,0,0.3);
+  }
+
+  .btn-show-form {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #5C3A00;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    border: 2px solid var(--gold-dark);
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-show-form:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(218,165,32,0.4);
+  }
+
+  /* Instructions panel */
+  .instructions-panel {
+    display: none;
+  }
+
+  .instructions-panel.active {
+    display: block;
+  }
+
+  .instructions-header {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    border: 1px solid #FFB74D;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #E65100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .instructions-icon {
+    font-size: 20px;
+  }
+
+  .instructions-steps {
+    margin-bottom: 14px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .step-number {
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #5C3A00;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  .step-text {
+    font-size: 14px;
+    color: #333;
+    padding-top: 3px;
+    line-height: 1.4;
+  }
+
+  .copy-box {
+    background: #F5F0E8;
+    border: 2px dashed var(--gold);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .copy-text {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--deep-red);
+    word-break: break-word;
+    line-height: 1.4;
+    font-family: 'Noto Sans', sans-serif;
+  }
+
+  .copy-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #5C3A00;
+    border: 1px solid var(--gold-dark);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(218,165,32,0.4);
+  }
+
+  .copy-btn.copied {
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+    border-color: #388E3C;
+  }
+
+  .instructions-note {
+    text-align: center;
+    font-size: 11px;
+    color: #999;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat .stat-value {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--deep-red);
+  }
+
+  .stat .stat-label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Progress bar */
+  .progress-container {
+    max-width: 500px;
+    margin: 10px auto 20px;
+    padding: 0 20px;
+  }
+
+  .progress-bar-bg {
+    height: 14px;
+    background: #E8E0D0;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid #D4C4A8;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+    border-radius: 7px;
+    transition: width 1s ease-out;
+    position: relative;
+  }
+
+  .progress-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 50%);
+    border-radius: 7px;
+  }
+
+  .progress-text {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 10px 0;
+    font-size: 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    border: 1px solid #C4A265;
+  }
+
+  .legend-swatch.swatch-available {
+    background: white;
+  }
+
+  .legend-swatch.swatch-donated {
+    background: var(--gold-tile);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 25px 20px;
+    border-top: 2px solid var(--gold);
+  }
+
+  .footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+
+  .qr-code {
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 4px;
+    background: #FFF8E7;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .qr-code img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .footer-text {
+    text-align: left;
+  }
+
+  .footer-text .scan-label {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--deep-red);
+    margin-bottom: 4px;
+  }
+
+  .footer-text .scan-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .footer .contact {
+    font-size: 12px;
+    color: #999;
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  /* Loading state */
+  .loading-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--bg-cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: opacity 0.5s;
+  }
+
+  .loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #E8E0D0;
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .loading-text {
+    margin-top: 15px;
+    font-family: 'Cinzel', serif;
+    color: var(--gold-dark);
+    font-size: 16px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Config banner */
+  .config-banner {
+    background: #FFF3CD;
+    border: 1px solid #FFCD39;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #856404;
+  }
+
+  .config-banner code {
+    background: #FFF;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 800px) {
+    :root {
+      --tile-size: 28px;
+      --tile-font: 7px;
+    }
+    .wheels-container { gap: 60px; }
+    .wheel { width: 110px; height: 110px; }
+    .header h1 { font-size: 24px; }
+    .header h2 { font-size: 20px; }
+  }
+
+  @media (max-width: 550px) {
+    :root {
+      --tile-size: 20px;
+      --tile-font: 6px;
+    }
+    .wheels-container { gap: 30px; }
+    .wheel { width: 90px; height: 90px; }
+    .header h1 { font-size: 18px; }
+    .header h2 { font-size: 16px; }
+    .header .subtitle { font-size: 11px; }
+    .header .address { font-size: 9px; }
+    .stats-bar { gap: 15px; }
+    .stat .stat-value { font-size: 18px; }
+    .stat .stat-label { font-size: 9px; }
+    .footer-content { gap: 15px; }
+    .qr-code { width: 100px; height: 100px; }
+    .footer-text .scan-label { font-size: 14px; }
+    .footer-text .scan-desc { font-size: 11px; }
+  }
+
+  @media (max-width: 420px) {
+    :root {
+      --tile-size: 16px;
+      --tile-font: 5px;
+    }
+    .wheels-container { gap: 15px; }
+    .wheel { width: 75px; height: 75px; }
+    .header h1 { font-size: 15px; }
+    .header h2 { font-size: 14px; letter-spacing: 2px; }
+    .bunting .flag { width: 14px; height: 18px; }
+    .page-container { padding: 10px 5px 30px; }
+    .split-gap { width: calc(var(--tile-size) * 5 + var(--tile-gap) * 4); }
+  }
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Loading Swarna Ratham...</div>
+</div>
+
+<div class="page-container">
+  <div class="header">
+    <h1>Sri Mahaperiyava Manimandapam NJ USA</h1>
+    <h2>SWARNA RATHAM</h2>
+    <div class="subtitle">Donate a Tile &bull; Be Part of Rathotsavam</div>
+    <div class="address">14 Barley Sheaf Road, Flemington, NJ 08822 &bull; 1-888-SANKARA &bull; sdf@mahaperiyava.org</div>
+  </div>
+
+  <div class="bunting" id="bunting"></div>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-value" id="statTotal">411</div>
+      <div class="stat-label">Total Tiles</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="statDonated">0</div>
+      <div class="stat-label">Donated</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="statAvailable">411</div>
+      <div class="stat-label">Available</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="statAmount">$0</div>
+      <div class="stat-label">Raised</div>
+    </div>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+    <div class="progress-text" id="progressText">0% Complete</div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-swatch swatch-available"></div>
+      <span>Available ($251)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch swatch-donated"></div>
+      <span>Donated</span>
+    </div>
+  </div>
+
+  <div id="configBanner" class="config-banner" style="display:none;">
+    ⚠️ Unable to load tile data from Google Sheet. Please check that the sheet is published to web.
+  </div>
+
+  <div class="temple-wrapper">
+    <!-- Om symbols - left side -->
+    <div style="position: relative;">
+      <span class="om-left" style="top: 50px;">ॐ</span>
+      <span class="om-left" style="top: 180px;">ॐ</span>
+      <span class="om-left" style="top: 310px;">ॐ</span>
+      <span class="om-left" style="top: 440px;">ॐ</span>
+
+      <div class="temple-grid" id="templeGrid"></div>
+
+      <!-- Om symbols - right side -->
+      <span class="om-right" style="top: 50px;">ॐ</span>
+      <span class="om-right" style="top: 180px;">ॐ</span>
+      <span class="om-right" style="top: 310px;">ॐ</span>
+      <span class="om-right" style="top: 440px;">ॐ</span>
+    </div>
+  </div>
+</div>
+
+<!-- Popup -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopup()">&times;</button>
+    <h3 id="popupTitle">Tile</h3>
+    <div class="tile-number" id="popupTileNumber">Tile #1</div>
+    <div class="status" id="popupStatus"></div>
+    <div class="donor-name" id="popupDonor" style="display:none;"></div>
+    
+    <button class="btn-show-form" id="btnShowForm" onclick="showDonateForm()" style="display:none;">
+      Donate This Tile — $251
+    </button>
+
+    <div class="donate-form" id="donateForm">
+      <label for="firstName">First Name *</label>
+      <input type="text" id="firstName" placeholder="Enter your first name" required>
+      
+      <label for="lastName">Last Name *</label>
+      <input type="text" id="lastName" placeholder="Enter your last name" required>
+      
+      <label for="phone">Phone Number *</label>
+      <input type="tel" id="phone" placeholder="(xxx) xxx-xxxx" required>
+      
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" placeholder="your@email.com" required>
+      
+      <button class="btn-donate" onclick="proceedToDonate()">
+        PROCEED TO DONATE →
+      </button>
+    </div>
+
+    <!-- Instruction screen shown after form submission -->
+    <div class="instructions-panel" id="instructionsPanel">
+      <div class="instructions-header">
+        <span class="instructions-icon">📋</span>
+        <span>Almost there! Follow these steps on the payment page:</span>
+      </div>
+      <div class="instructions-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-text">Select <strong>"Swarna Ratham"</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-text">Choose <strong>1 unit</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-text">In the <strong>Notes</strong> field, paste the text below:</div>
+        </div>
+      </div>
+      <div class="copy-box" id="copyBox">
+        <div class="copy-text" id="copyText"></div>
+        <button class="copy-btn" id="copyBtn" onclick="copyNotesText()">
+          <span id="copyBtnLabel">📋 Copy</span>
+        </button>
+      </div>
+      <button class="btn-donate" onclick="goToPaymentPage()" style="margin-top:14px;">
+        OPEN PAYMENT PAGE →
+      </button>
+      <div class="instructions-note">
+        The text above has been copied to your clipboard automatically.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-content">
+    <div class="qr-code">
+      <img src="data:image/png;base64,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" alt="Scan to Donate for Swarna Ratham" />
+    </div>
+    <div class="footer-text">
+      <div class="scan-label">Scan to Donate</div>
+      <div class="scan-desc">
+        Scan this QR code to visit the<br>
+        Swarna Ratham donation page<br>
+        and select your tile.
+      </div>
+    </div>
+  </div>
+  <div class="contact">Sri Mahaperiyava Manimandapam NJ USA &bull; 14 Barley Sheaf Road, Flemington, NJ 08822 &bull; sdf@mahaperiyava.org &bull; 1-888-SANKARA</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// CONFIGURATION
+// ═══════════════════════════════════════════
+const SHEET_ID = '1c2YAgoV-3EKaklljazQwnjLzE2DLaMyDtwFcmhDYufs';
+const PAYMENT_URL = 'https://periyava.swirepay.com';
+const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL_HERE'; // Replace after deploying the Apps Script
+// ═══════════════════════════════════════════
+
+// Tile data store: { tileNumber: donorName }
+let tileData = {};
+let currentTile = null;
+
+// ── TEMPLE LAYOUT DEFINITION ──
+// Each entry: array of tile numbers for that row
+// For split rows: { left: [...], right: [...] }
+const TEMPLE_LAYOUT = [
+  // Gopuram top
+  [1,2,3,4,5],
+  [6,7,8,9,10],
+  [11],
+  [12],
+  [13,14,15,16,17],
+  [18,19,20,21,22,23,24],
+  [25,26,27,28,29,30,31,32,33],
+  [34,35,36,37,38,39,40,41,42,43,44],
+  [45,46,47,48,49,50,51,52,53,54,55,56,57],
+  [58,59,60,61,62,63,64,65,66,67,68,69,70,71,72],
+  // Body widens
+  [73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89],
+  [90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106],
+  // Widest section
+  [107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125],
+  [126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144],
+  [145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163],
+  // Narrows slightly
+  [164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180],
+  [181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197],
+  [198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214],
+  // Split section
+  { left: [215,216,217,218,219], right: [250,251,252,253,254] },
+  { left: [220,221,222,223,224], right: [255,256,257,258,259] },
+  { left: [225,226,227,228,229], right: [260,261,262,263,264] },
+  { left: [230,231,232,233,234], right: [265,266,267,268,269], center: 411 },
+  { left: [235,236,237,238,239], right: [270,271,272,273,274] },
+  { left: [240,241,242,243,244], right: [275,276,277,278,279] },
+  { left: [245,246,247,248,249], right: [280,281,282,283,284] },
+  // Merges back
+  [285,286,287,288,289,290,291,292,293,294,295,296,297,298,299],
+  [300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316],
+  [317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332,333],
+  [334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350],
+  [351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367],
+  [368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384],
+];
+
+// Wheel tile positions (circular arrangement)
+// Left wheel: 385-396 around circumference, 409 center
+// Right wheel: 397-408 around circumference, 410 center
+const LEFT_WHEEL = {
+  ring: [385,386,387,388,389,390,391,392,393,394,395,396],
+  center: 409
+};
+const RIGHT_WHEEL = {
+  ring: [397,398,399,400,401,402,403,404,405,406,407,408],
+  center: 410
+};
+
+// ── BUILD THE GRID ──
+function buildTemple() {
+  const grid = document.getElementById('templeGrid');
+  grid.innerHTML = '';
+
+  TEMPLE_LAYOUT.forEach(row => {
+    if (Array.isArray(row)) {
+      // Normal row
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'tile-row';
+      row.forEach(num => {
+        rowDiv.appendChild(createTile(num));
+      });
+      grid.appendChild(rowDiv);
+    } else {
+      // Split row
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'split-row';
+      
+      const leftDiv = document.createElement('div');
+      leftDiv.className = 'split-left';
+      row.left.forEach(num => leftDiv.appendChild(createTile(num)));
+      
+      const gapDiv = document.createElement('div');
+      gapDiv.className = 'split-gap';
+      if (row.center) {
+        const centerTile = createTile(row.center);
+        centerTile.classList.add('center-tile');
+        gapDiv.appendChild(centerTile);
+      }
+      
+      const rightDiv = document.createElement('div');
+      rightDiv.className = 'split-right';
+      row.right.forEach(num => rightDiv.appendChild(createTile(num)));
+      
+      rowDiv.appendChild(leftDiv);
+      rowDiv.appendChild(gapDiv);
+      rowDiv.appendChild(rightDiv);
+      grid.appendChild(rowDiv);
+    }
+  });
+
+  // Build wheels
+  const wheelsDiv = document.createElement('div');
+  wheelsDiv.className = 'wheels-container';
+  wheelsDiv.appendChild(buildWheel(LEFT_WHEEL));
+  wheelsDiv.appendChild(buildWheel(RIGHT_WHEEL));
+  grid.appendChild(wheelsDiv);
+}
+
+function createTile(num) {
+  const tile = document.createElement('div');
+  tile.className = 'tile available';
+  tile.textContent = num;
+  tile.dataset.tile = num;
+  tile.onclick = () => openPopup(num);
+  return tile;
+}
+
+function buildWheel(wheelDef) {
+  const container = document.createElement('div');
+  container.className = 'wheel';
+  
+  const radius = 52;
+  const cx = 70, cy = 70;
+  
+  wheelDef.ring.forEach((num, i) => {
+    const angle = (i * 30 - 90) * (Math.PI / 180);
+    const x = cx + radius * Math.cos(angle) - 18;
+    const y = cy + radius * Math.sin(angle) - 18;
+    const tile = createTile(num);
+    tile.style.left = x + 'px';
+    tile.style.top = y + 'px';
+    container.appendChild(tile);
+  });
+
+  // Center tile
+  const centerTile = createTile(wheelDef.center);
+  centerTile.classList.add('wheel-center');
+  container.appendChild(centerTile);
+
+  // Draw wheel spokes using SVG
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '140');
+  svg.setAttribute('height', '140');
+  svg.style.position = 'absolute';
+  svg.style.top = '0';
+  svg.style.left = '0';
+  svg.style.pointerEvents = 'none';
+  svg.style.zIndex = '0';
+
+  // Outer circle
+  const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  circle.setAttribute('cx', cx);
+  circle.setAttribute('cy', cy);
+  circle.setAttribute('r', radius + 12);
+  circle.setAttribute('fill', 'none');
+  circle.setAttribute('stroke', '#C4A265');
+  circle.setAttribute('stroke-width', '1.5');
+  svg.appendChild(circle);
+
+  // Spokes
+  for (let i = 0; i < 12; i++) {
+    const angle = (i * 30 - 90) * (Math.PI / 180);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', cx);
+    line.setAttribute('y1', cy);
+    line.setAttribute('x2', cx + (radius - 5) * Math.cos(angle));
+    line.setAttribute('y2', cy + (radius - 5) * Math.sin(angle));
+    line.setAttribute('stroke', '#D4C4A8');
+    line.setAttribute('stroke-width', '0.5');
+    svg.appendChild(line);
+  }
+  container.insertBefore(svg, container.firstChild);
+
+  return container;
+}
+
+// ── POPUP HANDLING ──
+function openPopup(tileNum) {
+  currentTile = tileNum;
+  const overlay = document.getElementById('popupOverlay');
+  const title = document.getElementById('popupTitle');
+  const tileNumEl = document.getElementById('popupTileNumber');
+  const status = document.getElementById('popupStatus');
+  const donorEl = document.getElementById('popupDonor');
+  const btnForm = document.getElementById('btnShowForm');
+  const formEl = document.getElementById('donateForm');
+
+  title.textContent = 'Swarna Ratham Tile';
+  tileNumEl.textContent = 'Tile #' + tileNum;
+  formEl.classList.remove('active');
+
+  if (tileData[tileNum]) {
+    // Donated
+    status.className = 'status donated-status';
+    status.innerHTML = '🪷 This tile has been generously donated';
+    donorEl.style.display = 'block';
+    donorEl.textContent = '🙏 ' + tileData[tileNum];
+    btnForm.style.display = 'none';
+  } else {
+    // Available
+    status.className = 'status available-status';
+    status.innerHTML = '✨ Available for Donation — <strong>$251</strong>';
+    donorEl.style.display = 'none';
+    btnForm.style.display = 'block';
+  }
+
+  overlay.classList.add('active');
+}
+
+function closePopup() {
+  document.getElementById('popupOverlay').classList.remove('active');
+  document.getElementById('donateForm').classList.remove('active');
+  document.getElementById('instructionsPanel').classList.remove('active');
+  document.getElementById('popupStatus').style.display = '';
+  // Clear form
+  ['firstName','lastName','phone','email'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  // Reset copy button
+  document.getElementById('copyBtnLabel').textContent = '📋 Copy';
+  document.getElementById('copyBtn').classList.remove('copied');
+  currentTile = null;
+}
+
+function showDonateForm() {
+  document.getElementById('btnShowForm').style.display = 'none';
+  document.getElementById('donateForm').classList.add('active');
+}
+
+function proceedToDonate() {
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+
+  if (!firstName || !lastName || !phone || !email) {
+    alert('Please fill in all fields.');
+    return;
+  }
+
+  if (!/\S+@\S+\.\S+/.test(email)) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  // Build the Notes text for the payment page
+  const notesText = 'Tile #' + currentTile + ' - ' + firstName + ' ' + lastName + ' | ' + phone + ' | ' + email;
+
+  // Hide the form and show the instruction panel
+  document.getElementById('donateForm').classList.remove('active');
+  document.getElementById('popupStatus').style.display = 'none';
+
+  const panel = document.getElementById('instructionsPanel');
+  const copyTextEl = document.getElementById('copyText');
+  copyTextEl.textContent = notesText;
+  panel.classList.add('active');
+  panel.dataset.notes = notesText;
+
+  // Auto-copy to clipboard
+  navigator.clipboard.writeText(notesText).then(() => {
+    const btn = document.getElementById('copyBtn');
+    const label = document.getElementById('copyBtnLabel');
+    label.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      label.textContent = '📋 Copy';
+      btn.classList.remove('copied');
+    }, 3000);
+  }).catch(() => {});
+}
+
+function copyNotesText() {
+  const text = document.getElementById('instructionsPanel').dataset.notes;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    const label = document.getElementById('copyBtnLabel');
+    label.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      label.textContent = '📋 Copy';
+      btn.classList.remove('copied');
+    }, 3000);
+  }).catch(() => {
+    // Fallback: select text for manual copy
+    const range = document.createRange();
+    range.selectNodeContents(document.getElementById('copyText'));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  });
+}
+
+function goToPaymentPage() {
+  // Send email notification to admin via Google Apps Script
+  if (APPS_SCRIPT_URL !== 'YOUR_APPS_SCRIPT_URL_HERE') {
+    const panel = document.getElementById('instructionsPanel');
+    const notes = panel.dataset.notes || '';
+    // Parse the stored form data
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    const payload = {
+      tile: currentTile,
+      firstName: firstName,
+      lastName: lastName,
+      phone: phone,
+      email: email,
+      notes: notes,
+      timestamp: new Date().toISOString()
+    };
+
+    // Fire-and-forget — don't block the payment redirect
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }
+
+  window.open(PAYMENT_URL, '_blank');
+}
+
+// Close popup on overlay click
+document.getElementById('popupOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+
+// Close on Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closePopup();
+});
+
+// ── GOOGLE SHEETS DATA FETCH (JSONP via Google Visualization API) ──
+// This approach bypasses CORS and works from file://, http://, or https://
+function fetchTileData() {
+  return new Promise((resolve) => {
+    // Define the global callback
+    window.__handleSheetData = function(response) {
+      try {
+        if (response && response.table && response.table.rows) {
+          response.table.rows.forEach(row => {
+            const tileNum = row.c && row.c[0] && row.c[0].v;
+            const donorName = row.c && row.c[1] && row.c[1].v;
+            if (tileNum && donorName) {
+              tileData[parseInt(tileNum)] = String(donorName).trim();
+            }
+          });
+        }
+        updateTileDisplay();
+      } catch (err) {
+        console.error('Error parsing sheet data:', err);
+      }
+      // Clean up
+      delete window.__handleSheetData;
+      resolve();
+    };
+
+    // Create script tag for JSONP
+    const script = document.createElement('script');
+    script.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
+      '/gviz/tq?tqx=out:json;responseHandler:__handleSheetData&sheet=Sheet1';
+    
+    script.onerror = function() {
+      console.error('Failed to load Google Sheet data');
+      document.getElementById('configBanner').style.display = 'block';
+      document.getElementById('configBanner').innerHTML =
+        '⚠️ Could not load tile data from Google Sheet. Please ensure the sheet is shared as "Anyone with the link can view".';
+      delete window.__handleSheetData;
+      resolve();
+    };
+
+    // Timeout fallback
+    setTimeout(() => {
+      if (window.__handleSheetData) {
+        console.warn('Sheet data load timed out');
+        delete window.__handleSheetData;
+        resolve();
+      }
+    }, 10000);
+
+    document.body.appendChild(script);
+  });
+}
+
+function updateTileDisplay() {
+  const allTiles = document.querySelectorAll('.tile');
+  allTiles.forEach(tile => {
+    const num = parseInt(tile.dataset.tile);
+    if (tileData[num]) {
+      tile.classList.remove('available');
+      tile.classList.add('donated');
+    } else {
+      tile.classList.remove('donated');
+      tile.classList.add('available');
+    }
+  });
+  updateStats();
+}
+
+function updateStats() {
+  const donated = Object.keys(tileData).length;
+  const total = 411;
+  const available = total - donated;
+  const raised = donated * 251;
+  const pct = Math.round((donated / total) * 100);
+
+  document.getElementById('statDonated').textContent = donated;
+  document.getElementById('statAvailable').textContent = available;
+  document.getElementById('statAmount').textContent = '$' + raised.toLocaleString();
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '% Complete — $' + raised.toLocaleString() + ' of $' + (total * 251).toLocaleString();
+}
+
+// ── BUILD BUNTING FLAGS ──
+function buildBunting() {
+  const container = document.getElementById('bunting');
+  for (let i = 0; i < 35; i++) {
+    const flag = document.createElement('div');
+    flag.className = 'flag';
+    container.appendChild(flag);
+  }
+}
+
+// ── INITIALIZATION ──
+async function init() {
+  buildBunting();
+  buildTemple();
+  await fetchTileData();
+  updateStats();
+
+  // Hide loading
+  setTimeout(() => {
+    document.getElementById('loadingOverlay').classList.add('hidden');
+  }, 500);
+}
+
+init();
+</script>
+</body>
+</html>
